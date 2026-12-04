@@ -8,7 +8,7 @@ Built as a [Kiroween Costume Contest 2026](https://kiro.dev) entry.
 
 ## Live Demo
 
-🔗 **[https://your-username.github.io/kasir-hantu](https://your-username.github.io/kasir-hantu)** ← replace with your deployed URL
+🔗 **[https://redpanzer1.github.io/kasir-hantu](https://redpanzer1.github.io/kasir-hantu)**
 
 ---
 
