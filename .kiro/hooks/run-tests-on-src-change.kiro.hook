@@ -1,0 +1,1 @@
+{"description":"Kasir Hantu money math must never regress: whenever a file under src/ is edited, run the full test suite (unit + property-based) and surface failures before continuing.","name":"Run money tests when source changes","then":{"command":"npm test","type":"runCommand"},"version":"1.0.0","when":{"patterns":["src/**/*.js"],"type":"fileEdited"}}
