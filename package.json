@@ -1,0 +1,15 @@
+{
+  "name": "kasir-hantu",
+  "version": "1.0.0",
+  "description": "Haunted cashier shift reconciliation for Indonesian village cooperatives",
+  "type": "module",
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.js'"
+  },
+  "keywords": ["kasir", "cooperative", "rupiah", "kiroween"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "fast-check": "^3.15.0"
+  }
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kasir Hantu — haunted cashier shift reconciliation for Indonesian village cooperatives (KDKMP)" />
+  <title>Kasir Hantu 👻 Haunted Cashier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👻%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+  <header class="app-header">
+    <div class="header-inner">
+
+      <!-- Inline SVG ghost mascot -->
+      <div class="ghost-container" id="ghost-container" aria-hidden="true">
+        <svg class="ghost-svg" id="ghost-svg" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ghost mascot">
+          <!-- Body -->
+          <ellipse cx="60" cy="75" rx="45" ry="50" fill="#f5f5f5" />
+          <rect x="15" y="75" width="90" height="55" fill="#f5f5f5" />
+          <!-- Wavy bottom -->
+          <path d="M15 130 Q22.5 145 30 130 Q37.5 115 45 130 Q52.5 145 60 130 Q67.5 115 75 130 Q82.5 145 90 130 Q97.5 115 105 130 L105 75 L15 75 Z"
+                fill="#f5f5f5" />
+
+          <!-- Eyes (happy by default) -->
+          <g class="ghost-eyes" id="ghost-eyes-happy">
+            <ellipse cx="45" cy="68" rx="10" ry="10" fill="#1a1a2e" />
+            <ellipse cx="75" cy="68" rx="10" ry="10" fill="#1a1a2e" />
+            <!-- Shine dots -->
+            <circle cx="49" cy="65" r="3" fill="#ffffff" />
+            <circle cx="79" cy="65" r="3" fill="#ffffff" />
+          </g>
+
+          <!-- Eyes (panic / X) — hidden until panic -->
+          <g class="ghost-eyes ghost-eyes-panic" id="ghost-eyes-panic" style="display:none">
+            <line x1="38" y1="61" x2="52" y2="75" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round"/>
+            <line x1="52" y1="61" x2="38" y2="75" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round"/>
+            <line x1="68" y1="61" x2="82" y2="75" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round"/>
+            <line x1="82" y1="61" x2="68" y2="75" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round"/>
+          </g>
+
+          <!-- Eyes (idle — simple dots) — shown at start -->
+          <g class="ghost-eyes ghost-eyes-idle" id="ghost-eyes-idle">
+            <circle cx="45" cy="68" r="7" fill="#1a1a2e" />
+            <circle cx="75" cy="68" r="7" fill="#1a1a2e" />
+          </g>
+
+          <!-- Mouth (happy — smile) -->
+          <path class="ghost-mouth" id="ghost-mouth-happy" d="M 44 92 Q 60 105 76 92" fill="none" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round" style="display:none"/>
+          <!-- Mouth (panic — frown) -->
+          <path class="ghost-mouth" id="ghost-mouth-panic" d="M 44 100 Q 60 88 76 100" fill="none" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round" style="display:none"/>
+          <!-- Mouth (idle — neutral line) -->
+          <path class="ghost-mouth" id="ghost-mouth-idle" d="M 48 95 Q 60 97 72 95" fill="none" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Stars / sparkles for happy mood (hidden by default) -->
+          <g id="ghost-stars" style="display:none">
+            <text x="10" y="50" class="star-text">✦</text>
+            <text x="95" y="45" class="star-text">✦</text>
+            <text x="8"  y="90" class="star-text small">✧</text>
+            <text x="98" y="85" class="star-text small">✧</text>
+          </g>
+
+          <!-- Sweat drops for panic (hidden by default) -->
+          <g id="ghost-sweat" style="display:none">
+            <ellipse cx="18" cy="80" rx="4" ry="6" fill="#60a5fa" opacity="0.8"/>
+            <ellipse cx="102" cy="80" rx="4" ry="6" fill="#60a5fa" opacity="0.8"/>
+          </g>
+        </svg>
+      </div><!-- /.ghost-container -->
+
+      <div class="header-text">
+        <h1 class="app-title">Kasir Hantu</h1>
+        <p class="app-subtitle">👻 Haunted Cashier · Shift Reconciliation</p>
+      </div>
+    </div><!-- /.header-inner -->
+  </header><!-- /.app-header -->
+
+  <main class="app-main">
+
+    <!-- ════════════════════ SECTION 1 — SHIFT FIGURES ════════════════════ -->
+    <section class="card" aria-labelledby="shift-heading">
+      <h2 id="shift-heading" class="card-title">
+        <span class="card-icon">🧾</span> Shift Figures
+      </h2>
+      <p class="card-hint">Enter all amounts in Rupiah (whole numbers only).</p>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="input-float">Opening Float
+            <span class="term-hint" title="Modal awal — cash in the drawer at shift start">(modal awal)</span>
+          </label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix" aria-hidden="true">Rp</span>
+            <input type="number" id="input-float" class="money-input" min="0" step="1000"
+                   inputmode="numeric" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-cash-sales">Cash Sales</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix" aria-hidden="true">Rp</span>
+            <input type="number" id="input-cash-sales" class="money-input" min="0" step="1000"
+                   inputmode="numeric" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-qris">QRIS Sales
+            <span class="term-hint" title="QR Indonesian Standard — non-cash, never enters the drawer">(non-cash)</span>
+          </label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix" aria-hidden="true">Rp</span>
+            <input type="number" id="input-qris" class="money-input" min="0" step="1000"
+                   inputmode="numeric" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-edc">EDC / Card Sales
+            <span class="term-hint" title="Electronic Data Capture — card terminal, non-cash">(non-cash)</span>
+          </label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix" aria-hidden="true">Rp</span>
+            <input type="number" id="input-edc" class="money-input" min="0" step="1000"
+                   inputmode="numeric" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-expenses">Cash Expenses</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix" aria-hidden="true">Rp</span>
+            <input type="number" id="input-expenses" class="money-input" min="0" step="1000"
+                   inputmode="numeric" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-deposit">Deposit
+            <span class="term-hint" title="Setoran — cash handed over after closing">(setoran)</span>
+          </label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix" aria-hidden="true">Rp</span>
+            <input type="number" id="input-deposit" class="money-input" min="0" step="1000"
+                   inputmode="numeric" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+
+      </div><!-- /.form-grid -->
+
+      <div class="computed-row">
+        <div class="computed-item">
+          <span class="computed-label">Expected Closing Cash</span>
+          <span class="computed-value accent" id="display-closing-cash">Rp0</span>
+        </div>
+        <div class="computed-item">
+          <span class="computed-label">Non-Cash Total (QRIS + EDC)</span>
+          <span class="computed-value" id="display-noncash-total">Rp0</span>
+        </div>
+      </div>
+
+    </section><!-- /#shift-figures -->
+
+    <!-- ══════════════════ SECTION 2 — DENOMINATION COUNTER ══════════════ -->
+    <section class="card" aria-labelledby="denom-heading">
+      <h2 id="denom-heading" class="card-title">
+        <span class="card-icon">💵</span> Count Your Cash
+      </h2>
+      <p class="card-hint">Enter the number of each bill or coin in the drawer.</p>
+
+      <div class="denom-table-wrapper">
+        <table class="denom-table" aria-label="Denomination counter">
+          <thead>
+            <tr>
+              <th scope="col">Denomination</th>
+              <th scope="col">Count</th>
+              <th scope="col">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="denom-tbody">
+            <!-- Rows generated by app.js from DENOMINATIONS -->
+          </tbody>
+          <tfoot>
+            <tr class="denom-total-row">
+              <th scope="row" colspan="2">Physical Total</th>
+              <td id="display-physical-total" class="accent">Rp0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════ SECTION 3 — SALES LOG ═══════════════════════ -->
+    <section class="card" aria-labelledby="sales-heading">
+      <h2 id="sales-heading" class="card-title">
+        <span class="card-icon">📋</span> Sales Log
+        <span class="term-hint" title="Omset — total turnover for the shift">(omset)</span>
+      </h2>
+      <p class="card-hint">Log items to compute shift turnover. Optional — does not affect reconciliation unless you copy omset to Cash Sales.</p>
+
+      <div class="sales-toolbar">
+        <button type="button" id="btn-add-row" class="btn btn-secondary">
+          + Add Row
+        </button>
+        <button type="button" id="btn-sphp-preset" class="btn btn-ghost">
+          🌾 Add SPHP Rice (Rp59.000 / 5 kg)
+        </button>
+      </div>
+
+      <div class="sales-table-wrapper">
+        <table class="sales-table" aria-label="Sales log">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Qty</th>
+              <th scope="col">Unit Price (Rp)</th>
+              <th scope="col">Subtotal</th>
+              <th scope="col"><span class="sr-only">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="sales-tbody">
+            <!-- Rows added dynamically by app.js -->
+          </tbody>
+          <tfoot>
+            <tr class="sales-total-row">
+              <th scope="row" colspan="3">Omset (Turnover)</th>
+              <td id="display-omset" class="accent">Rp0</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="sales-actions">
+        <button type="button" id="btn-use-omset" class="btn btn-primary">
+          ↑ Use Omset as Cash Sales
+        </button>
+        <span class="sales-action-hint">Copies the omset total into the Cash Sales field above.</span>
+      </div>
+
+    </section>
+
+    <!-- ═════════════════════ RESULT BANNER (aria-live) ══════════════════ -->
+    <section class="result-banner" id="result-banner" aria-labelledby="result-status-label">
+      <div aria-live="polite" aria-atomic="true" id="result-live-region">
+        <div class="result-inner" id="result-inner">
+          <div class="result-icon" id="result-icon">👻</div>
+          <div class="result-text">
+            <span class="result-status" id="result-status-label">Start counting to see your result</span>
+            <span class="result-variance" id="result-variance"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /.app-main -->
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <h3 class="footer-title">Glossary</h3>
+      <dl class="glossary">
+        <div class="glossary-item">
+          <dt>KDKMP</dt>
+          <dd>Koperasi Desa Merah Putih — "Red-and-White Village Cooperative", government-backed rural cooperatives distributing subsidised staples across Indonesia.</dd>
+        </div>
+        <div class="glossary-item">
+          <dt>SPHP</dt>
+          <dd>Stabilisasi Pasokan dan Harga Pangan — subsidised food program; SPHP Rice (5 kg bag) is sold at a government-set price of Rp59.000.</dd>
+        </div>
+        <div class="glossary-item">
+          <dt>QRIS</dt>
+          <dd>Quick Response Code Indonesian Standard — the national QR payment system; QRIS sales are non-cash and never enter the physical drawer.</dd>
+        </div>
+        <div class="glossary-item">
+          <dt>Setoran</dt>
+          <dd>Deposit — cash handed over or deposited by the cashier after closing the shift.</dd>
+        </div>
+        <div class="glossary-item">
+          <dt>Omset</dt>
+          <dd>Turnover — total sales revenue for the shift (Σ qty × unit price).</dd>
+        </div>
+        <div class="glossary-item">
+          <dt>Modal Awal</dt>
+          <dd>Opening float — cash in the drawer at the start of the shift.</dd>
+        </div>
+      </dl>
+      <p class="footer-credit">Kasir Hantu · Kiroween Costume Contest 2026 · Built with ☕ &amp; vanilla JS</p>
+    </div>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
